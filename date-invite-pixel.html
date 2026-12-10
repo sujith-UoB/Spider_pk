@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Will you go out with me? ♥</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+:root{
+  --bg1:#ff8cc6;--bg2:#ffc4e1;--panel:#fff6fa;--ink:#4a1030;--pink:#ff2d87;--pinkd:#b3125f;--soft:#ffd6e9;--cloud:rgba(255,255,255,.6);--cloud2:#ff6fae;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg1:#3a0f2a;--bg2:#5c1a45;--panel:#2a0c1f;--ink:#ffd9ec;--pink:#ff4f9f;--pinkd:#ff9cc9;--soft:#4a1736;--cloud:rgba(255,140,200,.18);--cloud2:#7a2457;}}
+:root[data-theme="dark"]{--bg1:#3a0f2a;--bg2:#5c1a45;--panel:#2a0c1f;--ink:#ffd9ec;--pink:#ff4f9f;--pinkd:#ff9cc9;--soft:#4a1736;--cloud:rgba(255,140,200,.18);--cloud2:#7a2457}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:linear-gradient(var(--bg1),var(--bg2));font-family:'VT323','Courier New',monospace;font-size:22px;color:var(--ink);display:flex;align-items:center;justify-content:center;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.hills{position:fixed;left:0;right:0;bottom:0;width:100%;height:24vh;z-index:0;pointer-events:none}
+.fl{position:fixed;bottom:-30px;z-index:0;pointer-events:none;font-family:'Press Start 2P',monospace;color:#fff;opacity:.7;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh)}}
+main{position:relative;z-index:1;width:100%;max-width:460px;padding:24px 18px 120px;text-align:center}
+h1,.pxf{font-family:'Press Start 2P',monospace;font-weight:400}
+h1{font-size:20px;line-height:1.7;margin:18px 0 10px;color:#fff;text-shadow:3px 3px 0 var(--pinkd)}
+.sub{font-size:22px;margin:6px 0 16px;color:var(--ink)}
+.px{box-shadow:0 -4px 0 0 var(--pinkd),0 4px 0 0 var(--pinkd),-4px 0 0 0 var(--pinkd),4px 0 0 0 var(--pinkd)}
+.frame{width:112px;height:112px;margin:8px auto 0;background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:64px;line-height:1}
+.frame span{display:inline-block;animation:bob 1.6s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.btn{font-family:'Press Start 2P',monospace;font-size:13px;color:var(--ink);background:var(--panel);border:0;padding:14px 16px;cursor:pointer;margin:6px}
+.btn:disabled{opacity:.55;cursor:default}
+.btn:not(:disabled):active{transform:translateY(3px)}
+.yes{background:var(--pink);color:#fff;font-size:16px}
+.small{font-size:10px;padding:10px 10px}
+.row{position:relative;min-height:150px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.hint{font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.8;color:var(--ink);min-height:20px}
+.hide{display:none!important}
+.panel{background:var(--panel);padding:12px;margin:12px 6px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-family:'Press Start 2P',monospace;font-size:11px}
+.cal-h button{font-family:'Press Start 2P',monospace;background:var(--soft);color:var(--ink);border:0;width:34px;height:34px;cursor:pointer}
+.cal-h button:disabled{opacity:.3}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow{font-family:'Press Start 2P',monospace;font-size:9px;padding:4px 0;color:var(--pinkd)}
+.day{aspect-ratio:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:22px;cursor:pointer;padding:0}
+.day:disabled{opacity:.25;cursor:default}
+.day.today{box-shadow:inset 0 0 0 3px var(--pink)}
+.day.on{background:var(--pink);color:#fff}
+@media (hover:hover){.day:not(:disabled):hover{background:var(--soft)}}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 6px 4px}
+.chips .btn{margin:0;font-size:10px;line-height:1.5;padding:12px 6px}
+.chips .btn.on{background:var(--pink);color:#fff}
+.lbl{font-family:'Press Start 2P',monospace;font-size:10px;margin:18px 0 8px;color:#fff;text-shadow:2px 2px 0 var(--pinkd)}
+.note{width:calc(100% - 12px);margin:12px 6px 0;background:var(--panel);color:var(--ink);border:0;padding:10px;font:inherit;resize:none;outline:none}
+.sum{background:var(--panel);padding:14px;margin:18px 6px;font-size:24px;line-height:1.35;text-align:left;white-space:pre-wrap}
+.fall{position:fixed;top:-30px;z-index:20;pointer-events:none;font-family:'Press Start 2P',monospace;animation:dn linear forwards}
+@keyframes dn{to{transform:translateY(115vh) rotate(25deg)}}
+/* love note */
+#note-w{position:fixed;inset:0;z-index:30;background:rgba(74,16,48,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.win{width:100%;max-width:380px;background:#fffaf0;color:#4a1030;text-align:left}
+.win .bar{background:var(--pink);color:#fff;font-family:'Press Start 2P',monospace;font-size:10px;padding:10px;display:flex;justify-content:space-between;align-items:center}
+.win .bar button{font-family:inherit;background:#fff;color:var(--pinkd);border:0;width:26px;height:26px;cursor:pointer}
+.win .body{padding:18px;font-size:25px;line-height:1.3}
+.win p{margin:0 0 14px;color:#4a1030}
+.win .sig{text-align:right;margin:0}
+</style>
+</head>
+<body>
+<svg class="hills" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+  <polygon fill="var(--cloud)" points="0,20 0,10 8,10 8,7 22,7 22,10 32,10 32,6 48,6 48,9 60,9 60,5 76,5 76,8 88,8 88,10 100,10 100,20"/>
+  <polygon fill="var(--cloud2)" points="0,20 0,15 12,15 12,13 26,13 26,15 40,15 40,12 54,12 54,14 70,14 70,12 84,12 84,15 100,15 100,20"/>
+</svg>
+<div id="fl"></div>
+
+<main>
+<!-- 1 question -->
+<section id="s1">
+  <div class="frame px"><span id="face">🐱</span></div>
+  <h1>Will you go out with me?</h1>
+  <div class="row" id="row">
+    <button class="btn yes px" id="yes">YES ♥</button>
+    <button class="btn small px" id="no">No</button>
+  </div>
+  <div class="hint" id="hint">Better say yes!</div>
+</section>
+
+<!-- 2 date -->
+<section id="s2" class="hide">
+  <div class="frame px"><span>🐱</span></div>
+  <h1>Pick a date</h1>
+  <div class="sub">Choose the day for our little plan.</div>
+  <button class="btn px" id="datef" style="min-width:240px">DD / MM / YYYY 📅</button>
+  <div class="panel px" id="calp">
+    <div class="cal-h"><button id="prev" aria-label="Previous month">&lt;</button><span id="mt"></span><button id="next" aria-label="Next month">&gt;</button></div>
+    <div class="grid" id="dows"></div>
+    <div class="grid" id="days"></div>
+  </div>
+  <button class="btn px" id="cont" disabled>CONTINUE →</button>
+</section>
+
+<!-- 3 food + time -->
+<section id="s3" class="hide">
+  <div class="frame px"><span>🐱</span></div>
+  <h1>What are you craving?</h1>
+  <div class="chips" id="foods">
+    <button class="btn px">PIZZA</button><button class="btn px">SUSHI</button>
+    <button class="btn px">PASTA</button><button class="btn px">BURGERS</button>
+    <button class="btn px">TACOS</button><button class="btn px">CURRY</button>
+    <button class="btn px">DESSERT</button><button class="btn px">SURPRISE ME</button>
+  </div>
+  <div class="lbl">Time</div>
+  <div class="chips" id="times">
+    <button class="btn px">AFTERNOON</button><button class="btn px">EVENING</button>
+    <button class="btn px">NIGHT</button><button class="btn px">ANYTIME</button>
+  </div>
+  <textarea class="note px" id="msg" rows="2" placeholder="anything else? allergies, dress code…"></textarea>
+  <button class="btn px" id="lock" style="margin-top:18px">LOCK IT IN 🔒</button>
+</section>
+
+<!-- 4 done -->
+<section id="s4" class="hide">
+  <div class="frame px"><span>🐻🐼</span></div>
+  <h1>It's a date!</h1>
+  <div class="sum px" id="sum"></div>
+  <div class="hint" id="status"></div>
+  <div id="fb" class="hide">
+    <div class="hint" style="margin:8px 0">Couldn't send it automatically. Please copy this and send it to Sujith ♥</div>
+    <a class="btn yes px hide" id="sms" style="display:inline-block;text-decoration:none">TEXT SUJITH</a>
+    <button class="btn px" id="copy">COPY MY ANSWER</button>
+    <div class="hint" id="cp"></div>
+  </div>
+  <button class="btn small px" id="reopen" style="margin-top:14px">READ MY NOTE ♥</button>
+</section>
+</main>
+
+<div id="note-w" class="hide">
+  <div class="win px">
+    <div class="bar"><span>♥ love_note.txt</span><button id="x" aria-label="Close">X</button></div>
+    <div class="body">
+      <p>hey priyanka,</p>
+      <p>one month with you and every ordinary day already feels a little brighter.</p>
+      <p>thank you for being exactly you. i can't wait for our date.</p>
+      <p class="sig">xoxo,<br>sujith</p>
+    </div>
+  </div>
+</div>
+
+<script>
+var HER="Priyanka", ME="Sujith";
+// Her answer is emailed to Sujith through FormSubmit (free, no account needed)
+var FORM_ENDPOINT="https://formsubmit.co/ajax/sujithgoli25@gmail.com";
+// Optional backup: your phone number with country code, e.g. "+447123456789"
+var MY_PHONE="";
+
+var $=function(i){return document.getElementById(i)};
+// floating pixel hearts
+window.addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+var fl=$('fl');
+for(var i=0;i<14;i++){var s=document.createElement('span');s.className='fl';s.textContent='♥';
+  s.style.left=Math.random()*100+'%';s.style.fontSize=(10+Math.random()*16)+'px';
+  s.style.animationDuration=(9+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*14)+'s';fl.appendChild(s);}
+function show(id){['s1','s2','s3','s4'].forEach(function(x){$(x).classList.toggle('hide',x!==id)});window.scrollTo(0,0)}
+function rain(n){var set=['♥','♥','✦','♥'],cols=['#fff','#ff2d87','#ffd6e9'];
+  for(var i=0;i<n;i++){(function(i){setTimeout(function(){
+    var f=document.createElement('div');f.className='fall';f.textContent=set[i%set.length];
+    f.style.left=Math.random()*100+'vw';f.style.fontSize=(14+Math.random()*20)+'px';f.style.color=cols[i%3];
+    f.style.animationDuration=(2.5+Math.random()*2.5)+'s';document.body.appendChild(f);
+    setTimeout(function(){f.remove()},5500)},i*45)})(i)}}
+
+/* question */
+var taunts=["Better say yes!","Are you sure?","Babe please…","Don't do this to me","I'll bring snacks","I'm gonna cry","Think again!","Last chance…","The No button gave up"];
+var faces=["🐱","😿","🙀","😿","😾","😿","🥺","😭","🐱"];
+var tries=0,yes=$('yes'),no=$('no'),row=$('row');
+function dodge(){
+  tries++;
+  $('hint').textContent=taunts[Math.min(tries,taunts.length-1)];
+  $('face').textContent=faces[Math.min(tries,faces.length-1)];
+  yes.style.transform='scale('+Math.min(1+tries*.2,2.6)+')';yes.style.margin=(6+tries*6)+'px';
+  if(tries>=4){
+    no.style.position='absolute';
+    var r=row.getBoundingClientRect();
+    no.style.left=Math.max(0,Math.random()*(r.width-no.offsetWidth))+'px';
+    no.style.top=Math.max(0,Math.random()*(r.height-no.offsetHeight))+'px';
+  }
+  if(tries>=9)no.classList.add('hide');
+}
+no.onclick=dodge;
+no.addEventListener('mouseenter',function(){if(tries>=4)dodge()});
+no.addEventListener('touchstart',function(e){if(tries>=4){e.preventDefault();dodge()}},{passive:false});
+yes.onclick=function(){show('s2');rain(40)};
+
+/* calendar */
+var MN=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+var vy=today.getFullYear(),vm=today.getMonth(),sel=null,base=vy*12+vm;
+['S','M','T','W','T','F','S'].forEach(function(d){var e=document.createElement('div');e.className='dow';e.textContent=d;$('dows').appendChild(e)});
+function cal(){
+  var g=$('days');g.innerHTML='';
+  $('mt').textContent=MN[vm]+' '+vy;
+  var idx=vy*12+vm;$('prev').disabled=idx<=base;$('next').disabled=idx>=base+3;
+  var first=new Date(vy,vm,1).getDay(),n=new Date(vy,vm+1,0).getDate();
+  for(var i=0;i<first;i++)g.appendChild(document.createElement('div'));
+  for(var d=1;d<=n;d++){(function(d){
+    var dt=new Date(vy,vm,d),b=document.createElement('button');
+    b.className='day';b.textContent=d;
+    if(dt<today)b.disabled=true;
+    if(dt.getTime()===today.getTime())b.classList.add('today');
+    if(sel&&sel.getTime()===dt.getTime())b.classList.add('on');
+    b.onclick=function(){sel=dt;cal();$('cont').disabled=false;
+      var p=function(x){return String(x).padStart(2,'0')};
+      $('datef').textContent=p(dt.getDate())+' / '+p(dt.getMonth()+1)+' / '+dt.getFullYear()+' 📅';
+      $('calp').classList.add('hide')};
+    g.appendChild(b)})(d)}
+}
+cal();
+$('prev').onclick=function(){vm--;if(vm<0){vm=11;vy--}cal()};
+$('next').onclick=function(){vm++;if(vm>11){vm=0;vy++}cal()};
+$('datef').onclick=function(){$('calp').classList.toggle('hide')};
+$('cont').onclick=function(){show('s3')};
+
+/* food + time */
+var pick={};
+['foods','times'].forEach(function(id){
+  $(id).addEventListener('click',function(e){
+    var b=e.target.closest('.btn');if(!b)return;
+    this.querySelectorAll('.btn').forEach(function(c){c.classList.remove('on')});
+    b.classList.add('on');pick[id]=b.textContent;
+  });
+});
+
+/* send to Sujith */
+function nice(dt){return dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function withTimeout(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},ms)})])}
+var text='';
+async function save(rec){
+  if(!FORM_ENDPOINT)throw new Error('no endpoint');
+  var r=await withTimeout(fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({_subject:HER+' said YES ♥',message:text,day:rec.day,time:rec.time,food:rec.food,note:rec.note})}),10000);
+  if(!r.ok)throw new Error('failed');
+  var j={};try{j=await r.json()}catch(e){}
+  if(j&&(j.success===false||j.success==='false'))throw new Error('rejected');
+}
+$('lock').onclick=async function(){
+  var n=$('msg').value.trim().slice(0,500);
+  var rec={day:nice(sel),time:pick.times||'Anytime',food:pick.foods||'Surprise me',note:n};
+  text="Yes to the date! ♥\nDate: "+rec.day+"\nFood: "+rec.food+"\nTime: "+rec.time+(n?"\nNote: "+n:"")+"\n- "+HER;
+  this.disabled=true;this.textContent='SENDING…';
+  var ok=true;try{await save(rec)}catch(e){ok=false}
+  $('sum').textContent="DATE: "+rec.day+"\nFOOD: "+rec.food+"\nTIME: "+rec.time+(n?"\nNOTE: "+n:"");
+  $('status').textContent=ok?'Sujith knows now ♥':'';
+  $('fb').classList.toggle('hide',ok);
+  if(!ok&&MY_PHONE){var a=$('sms');a.href='sms:'+MY_PHONE+'?&body='+encodeURIComponent(text);a.classList.remove('hide')}
+  show('s4');rain(60);
+  setTimeout(function(){$('note-w').classList.remove('hide')},2200);
+};
+$('x').onclick=function(){$('note-w').classList.add('hide')};
+$('reopen').onclick=function(){$('note-w').classList.remove('hide')};
+$('copy').onclick=function(){
+  function fb(){var r=document.createRange();r.selectNodeContents($('sum'));var s=getSelection();s.removeAllRanges();s.addRange(r);$('cp').textContent='Selected! Long-press and copy it'}
+  try{navigator.clipboard.writeText(text).then(function(){$('cp').textContent='Copied! Paste it in our chat ♥'},fb)}catch(e){fb()}
+};
+</script>
+</body>
+</html>
